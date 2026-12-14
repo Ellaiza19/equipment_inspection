@@ -1,0 +1,9 @@
+:root { --forest:#14532d; --emerald:#059669; --mint:#ecfdf5; }
+body { background: var(--mint); }
+.eicm-nav { background: linear-gradient(90deg, #052e16, var(--forest)); }
+.btn-success, .bg-emerald { background-color: var(--emerald); border-color: var(--emerald); }
+.btn-success:hover { background-color: var(--forest); border-color: var(--forest); }
+.stat-card { border: 0; border-left: 6px solid var(--emerald); box-shadow: 0 2px 8px rgba(5,46,22,.12); }
+.stat-card .num { font-size: 2rem; font-weight: 700; color: var(--forest); }
+.card-header-forest { background: var(--forest); color: #fff; }
+.auth-card { max-width: 440px; margin: 4rem auto; border: 0; box-shadow: 0 4px 16px rgba(5,46,22,.2); }
