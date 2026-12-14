@@ -1,11 +1,10 @@
 -- =====================================================================
 -- File 2 of 2: FUNCTIONS, VIEW, PROCEDURES, TRIGGERS
--- Run AFTER database.sql (phpMyAdmin: select equipment_inspection > Import)
+-- Run AFTER database.sql with the same target database selected.
 --
 --   FUNCTIONS  return a value and are used inside SELECT expressions.
 --   PROCEDURES save a set of SQL commands and run on demand with CALL.
 -- =====================================================================
-USE equipment_inspection;
 
 DROP VIEW IF EXISTS vw_corrective_action_detail;
 DROP FUNCTION IF EXISTS fn_count_failed_items;

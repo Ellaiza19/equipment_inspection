@@ -1,10 +1,8 @@
 -- =====================================================================
 -- Equipment Inspection and Compliance Monitoring  |  IT30 Midterm
--- File 1 of 2: schema + seed data.  Run THIS first, then database_objects.sql
+-- File 1 of 2: schema + seed data. Select the target database first.
+-- Run THIS first, then database_objects.sql.
 -- =====================================================================
-DROP DATABASE IF EXISTS equipment_inspection;
-CREATE DATABASE equipment_inspection CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE equipment_inspection;
 
 -- BR1: unique equipment ID, type, installation area, inspection frequency
 CREATE TABLE equipment (

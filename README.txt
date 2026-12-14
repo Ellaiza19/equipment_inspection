@@ -4,10 +4,43 @@ PHP 8 + PDO + MySQL + Bootstrap 5 (no framework)
 SETUP (XAMPP)
 1. Copy this folder to  C:\xampp\htdocs\equipment_inspection
 2. Start Apache + MySQL.
-3. phpMyAdmin > Import  database.sql           (creates DB "equipment_inspection" + sample data)
-4. phpMyAdmin > Import  database_objects.sql   (view, function, procedure, triggers) - run AFTER step 3
+3. In phpMyAdmin, create and select a database named "equipment_inspection".
+4. Import database.sql, then database_objects.sql (view, functions, procedures, triggers).
 5. Open http://localhost/equipment_inspection/
-   (If your MySQL root has a password, edit includes/db.php)
+   (For non-default MySQL credentials, set DB_HOST, DB_PORT, DB_NAME, DB_USER and DB_PASS.)
+
+RAILWAY DEPLOYMENT
+1. Push this repository to GitHub and create a Railway project from that repository.
+   Railway builds the included Dockerfile; deploy the PHP app as a service.
+2. Add a MySQL service to the project. In the PHP service's Variables, add these
+   references (replace "MySQL" if your database service has a different name):
+     DB_HOST=${{MySQL.MYSQLHOST}}
+     DB_PORT=${{MySQL.MYSQLPORT}}
+     DB_NAME=${{MySQL.MYSQLDATABASE}}
+     DB_USER=${{MySQL.MYSQLUSER}}
+     DB_PASS=${{MySQL.MYSQLPASSWORD}}
+3. Initialize the database once, before using the app. Connect to the Railway MySQL
+   service using its public TCP proxy host/port and credentials, and select its
+   MYSQLDATABASE. From Windows Command Prompt in this repository, run these two
+   commands in order (replace the placeholders with the Railway values):
+     mysql --host=PUBLIC_HOST --port=PUBLIC_PORT --user=MYSQLUSER --password --database=MYSQLDATABASE < database.sql
+     mysql --host=PUBLIC_HOST --port=PUBLIC_PORT --user=MYSQLUSER --password --database=MYSQLDATABASE < database_objects.sql
+   The mysql command-line client must be installed locally; --password prompts
+   securely. Enable public networking for the MySQL service if needed for this
+   one-time import. Do not run these scripts again on a database with live data:
+   database.sql creates tables and includes demo records.
+4. Generate a public domain for the PHP service in Railway's Settings > Networking.
+   Open that domain to verify the login page, then log in.
+
+SECURITY BEFORE PUBLIC USE
+The SQL seed data contains the documented demo credentials below. Do not leave
+these accounts active on a public deployment. Before deploying with real users,
+remove or replace the demo users in database.sql; alternatively, after importing,
+delete the demo users, register your first account, then run this SQL against the
+Railway database to make it an admin (replace YOUR_USERNAME):
+  UPDATE users SET role = 'Admin' WHERE username = 'YOUR_USERNAME';
+Keep DB_PASS private and use Railway variable references rather than committing
+credentials.
 
 DEMO LOGINS
   Admin     admin / Admin@12345
